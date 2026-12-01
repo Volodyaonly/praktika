@@ -1,8 +1,8 @@
-package ru.mirea.lab9.task03;
+package ru.mirea.lab3.task03;
 
 import java.util.LinkedList;
 
-public class SortedListMerge {
+public class Main {
     public static void main(String[] args) {
         LinkedList<Student> list1 = new LinkedList<>();
         list1.add(new Student("Иванов", 1, 4.5));

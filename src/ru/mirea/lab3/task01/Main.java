@@ -1,8 +1,8 @@
-package ru.mirea.lab17.task01;
+package ru.mirea.lab3.task01;
 
 import java.util.Scanner;
 
-public class SinglyLinkedListDemo {
+public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         SingleLinkedList list = new SingleLinkedList();

@@ -1,8 +1,8 @@
-package ru.mirea.lab17.task02;
+package ru.mirea.lab3.task02;
 
 import java.util.Scanner;
 
-public class DoubleAndCircularListDemo {
+public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         DoubleLinkedList doubleList = new DoubleLinkedList();
