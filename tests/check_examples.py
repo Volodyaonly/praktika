@@ -83,9 +83,23 @@ def main():
         interactive = [name for name, text in EXAMPLES.items() if text]
         for name in interactive:
             assert "Ввод завершён" in run(name), "Неправильно обработан конец ввода: " + name
+        merged = run("ru.mirea.lab9.task03.SortedListMerge").split("Объединённый отсортированный список:")[1]
+        assert re.findall(r"iDNumber=(\d+)", merged) == ["1", "2", "3", "4", "5"]
+        scenario = "5\n2\nX\n1\nA\n20\n1\nB\n21\n1\nC\n22\n3\n2\nB\n3\n2\nA\n3\n2\nC\n5\n1\nD\n23\n4\n5\n0\n"
+        for name, prefix in (
+            ("ru.mirea.lab17.task01.SinglyLinkedListDemo", ""),
+            ("ru.mirea.lab17.task02.DoubleAndCircularListDemo", "1\n"),
+            ("ru.mirea.lab17.task02.DoubleAndCircularListDemo", "2\n"),
+        ):
+            output_text = run(name, prefix + scenario)
+            assert output_text.count("Список пуст? true") == 3
+            assert output_text.count("Студент: A, Возраст: 20") == 2
+            assert output_text.count("Студент: B, Возраст: 21") == 1
+            assert output_text.count("Студент: C, Возраст: 22") == 3
+
         model_checks = run("RegressionChecks").strip()
         print(f"Компиляция {len(sources)} Java-файлов: без ошибок и предупреждений.")
-        print("Все 15 примеров запускаются; консольные сценарии и конец ввода проверены.")
+        print("Все 18 заданий запускаются; проверены консольные сценарии и операции со списками.")
         print(model_checks)
 
 if __name__ == "__main__":

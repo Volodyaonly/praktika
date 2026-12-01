@@ -24,3 +24,6 @@ src/ru/mirea/lab2/task07/Main.java
 src/ru/mirea/lab2/task08/Main.java
 src/ru/mirea/lab2/task09/Main.java
 src/ru/mirea/lab2/task10/Main.java
+src/ru/mirea/lab17/task01/SinglyLinkedListDemo.java
+src/ru/mirea/lab17/task02/DoubleAndCircularListDemo.java
+src/ru/mirea/lab9/task03/SortedListMerge.java
