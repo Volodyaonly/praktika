@@ -118,9 +118,26 @@ def main():
         assert "Содержимое каталога:" in run("ru.mirea.lab4.practice21.task04.Main", "")
         assert "one=1" in run("ru.mirea.lab4.practice21.task05.Main", "")
 
+        assert "5.0" in run("ru.mirea.lab5.practice22.task01.Main", "2 3 +\n")
+        assert "Невозможно выполнить POP" in run("ru.mirea.lab5.practice22.task01.Main", "1 2 + *\n")
+        assert "Все тесты RPN пройдены" in run("ru.mirea.lab5.practice22.task03.Main")
+        assert "Все тесты очередей на массиве пройдены" in run("ru.mirea.lab5.practice23.task01.Main")
+        assert "Тесты LinkedQueue и ArrayQueue пройдены" in run("ru.mirea.lab5.practice23.task02.Main")
+        assert "результат = 16" in run("ru.mirea.lab5.practice23.task03.Main", args=("5",))
+        table = run("ru.mirea.lab5.practice23.task04.Main")
+        assert [line.split(maxsplit=1)[1] for line in table.splitlines()[1:]] == [
+            "0", "division by zero", "32000000", "121500000", "341333333",
+            "overflow", "overflow", "overflow", "overflow", "overflow", "overflow"]
+        assert "2     5" in run("ru.mirea.lab5.practice23.task04.Main", args=("x * (y - 2)*z + 1",))
+        assert "0     -2147483648" in run("ru.mirea.lab5.practice23.task04.Main", args=("-2147483648",))
+        assert "Ошибка" in run("ru.mirea.lab5.practice23.task04.Main", args=("x + (",))
+        assert "3-2i" in run("ru.mirea.lab5.practice24.task01.Main")
+        assert "Сумма: 5" in run("ru.mirea.lab5.practice24.task02.Main")
+        assert "Тесты редактора пройдены" in run("ru.mirea.lab5.practice24.task03.Main", args=("--test",))
+
         model_checks = run("RegressionChecks").strip()
         print(f"Компиляция {len(sources)} Java-файлов: без ошибок и предупреждений.")
-        print("Все 38 заданий запускаются; проверены консольные сценарии, списки, исключения и дженерики.")
+        print("Проверены консольные сценарии, списки, исключения, дженерики, стек, очереди, выражения и фабрики. GUI скомпилирован; графические окна вручную не проверяются.")
         print(model_checks)
 
 if __name__ == "__main__":
