@@ -67,3 +67,12 @@ src/ru/mirea/lab5/practice23/task04/TripleExpression.java
 src/ru/mirea/lab5/practice24/task01/Main.java
 src/ru/mirea/lab5/practice24/task02/Main.java
 src/ru/mirea/lab5/practice24/task03/Main.java
+src/ru/mirea/lab6/practice27/task01/Main.java
+src/ru/mirea/lab6/practice27/task01/hashtab.java
+src/ru/mirea/lab6/practice27/task02/Main.java
+src/ru/mirea/lab6/practice27/task03/Main.java
+src/ru/mirea/lab6/practice27/task04/Main.java
+src/ru/mirea/lab6/practice28/task01/Main.java
+src/ru/mirea/lab6/practice28/task02/Main.java
+src/ru/mirea/lab6/practice28/task03/DoubleHashTable.java
+src/ru/mirea/lab6/practice28/task03/Main.java

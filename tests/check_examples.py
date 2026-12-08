@@ -135,9 +135,23 @@ def main():
         assert "Сумма: 5" in run("ru.mirea.lab5.practice24.task02.Main")
         assert "Тесты редактора пройдены" in run("ru.mirea.lab5.practice24.task03.Main", args=("--test",))
 
+        assert "Тесты хеш-таблицы пройдены" in run("ru.mirea.lab6.practice27.task01.Main")
+        dictionary = run("ru.mirea.lab6.practice27.task02.Main").splitlines()
+        assert dictionary == [f"key{i} = value{i}" for i in range(1, 11)]
+        search = run("ru.mirea.lab6.practice27.task03.Main")
+        assert "Поиск key5: value5" in search and "Удаление key5: true" in search
+        assert "После удаления: null" in search and "Поиск key6: value6" in search
+        priority = run("ru.mirea.lab6.practice27.task04.Main")
+        assert [line for line in priority.splitlines() if line.startswith("Извлечён:")] == [
+            "Извлечён: 1", "Извлечён: 2", "Извлечён: 3"]
+        assert "Осталось: [4, 5, 6, 7, 8, 9, 10]" in priority
+        assert "TreeSet: [Апельсин, Банан, Груша, Яблоко]" in run("ru.mirea.lab6.practice28.task01.Main")
+        assert run("ru.mirea.lab6.practice28.task02.Main") == ""
+        assert "Тесты вещественных ключей пройдены" in run("ru.mirea.lab6.practice28.task03.Main")
+
         model_checks = run("RegressionChecks").strip()
         print(f"Компиляция {len(sources)} Java-файлов: без ошибок и предупреждений.")
-        print("Проверены консольные сценарии, списки, исключения, дженерики, стек, очереди, выражения и фабрики. GUI скомпилирован; графические окна вручную не проверяются.")
+        print("Проверены консольные сценарии, списки, исключения, дженерики, стек, очереди, выражения, фабрики, хеш-таблицы и множества. GUI скомпилирован; графические окна вручную не проверяются.")
         print(model_checks)
 
 if __name__ == "__main__":
