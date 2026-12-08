@@ -11,12 +11,14 @@ public class NumberStack {
 
     public void push(double value) {
         if (size == data.length) throw new IllegalStateException("Стек переполнен");
-        data[size++] = value;
+        data[size] = value;
+        size++;
     }
 
     public double pop() {
         if (size == 0) throw new IllegalStateException("Невозможно выполнить POP для пустого стека");
-        return data[--size];
+        size--;
+        return data[size];
     }
 
     public int size() {

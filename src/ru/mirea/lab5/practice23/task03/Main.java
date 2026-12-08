@@ -3,13 +3,17 @@ package ru.mirea.lab5.practice23.task03;
 public class Main {
     public static void main(String[] args) {
         try {
-            int x = args.length == 0 ? 5 : Integer.parseInt(args[0]);
-            Expression expression = new Add(
-                    new Subtract(new Multiply(new Variable("x"), new Variable("x")),
-                            new Multiply(new Const(2), new Variable("x"))), new Const(1));
+            int x = 5;
+            if (args.length > 0) x = Integer.parseInt(args[0]);
+
+            Expression variable = new Variable("x");
+            Expression square = new Multiply(variable, variable);
+            Expression twice = new Multiply(new Const(2), variable);
+            Expression expression = new Add(new Subtract(square, twice), new Const(1));
             System.out.println("x = " + x + ", результат = " + expression.evaluate(x));
-            System.out.println("2x - 3 при x = 5: " + new Subtract(
-                    new Multiply(new Const(2), new Variable("x")), new Const(3)).evaluate(5));
+
+            Expression example = new Subtract(twice, new Const(3));
+            System.out.println("2x - 3 при x = 5: " + example.evaluate(5));
         } catch (RuntimeException e) {
             System.out.println("Ошибка: " + e.getMessage());
         }

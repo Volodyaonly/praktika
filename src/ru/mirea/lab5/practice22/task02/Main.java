@@ -2,6 +2,8 @@ package ru.mirea.lab5.practice22.task02;
 
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import javax.swing.*;
 import ru.mirea.lab5.practice22.task01.Calculator;
 
@@ -41,7 +43,7 @@ class View {
 }
 
 // Controller: получает действие пользователя и вызывает модель.
-class Controller {
+class Controller implements ActionListener {
     private Calculator model;
     private View view;
 
@@ -49,12 +51,14 @@ class Controller {
         this.model = model;
         this.view = view;
         for (JButton button : view.buttons) {
-            button.addActionListener(e -> press(button.getText()));
+            button.addActionListener(this);
         }
-        view.input.addActionListener(e -> press("="));
+        view.input.setActionCommand("=");
+        view.input.addActionListener(this);
     }
 
-    void press(String key) {
+    public void actionPerformed(ActionEvent event) {
+        String key = event.getActionCommand();
         if (key.equals("C")) {
             view.input.setText("");
             view.result.setText(" ");
@@ -65,7 +69,8 @@ class Controller {
                 view.result.setText(e.getMessage());
             }
         } else {
-            view.input.setText(view.input.getText() + (key.equals("Пробел") ? " " : key));
+            if (key.equals("Пробел")) key = " ";
+            view.input.setText(view.input.getText() + key);
         }
     }
 }

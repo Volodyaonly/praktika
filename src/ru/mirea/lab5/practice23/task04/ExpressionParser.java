@@ -1,6 +1,6 @@
 package ru.mirea.lab5.practice23.task04;
 
-// Рекурсивный спуск: сумма -> произведение -> унарная операция.
+// Рекурсивный спуск: сумма -> произведение -> число, переменная или скобки.
 public class ExpressionParser {
     private String text;
     private int pos;
@@ -9,96 +9,103 @@ public class ExpressionParser {
         text = expression;
         pos = 0;
         TripleExpression result = sum();
-        skipSpaces();
-        if (pos != text.length()) throw new IllegalArgumentException("Лишний символ: " + pos);
+        if (peek() != '\0') throw new IllegalArgumentException("Лишний символ: " + pos);
         return result;
     }
 
     private TripleExpression sum() {
         TripleExpression left = product();
-        while (true) {
-            if (take('+')) left = new Binary(left, product(), '+');
-            else if (take('-')) left = new Binary(left, product(), '-');
-            else return left;
+        while (peek() == '+' || peek() == '-') {
+            char op = text.charAt(pos++);
+            left = new Node(op, left, product());
         }
+        return left;
     }
 
     private TripleExpression product() {
         TripleExpression left = unary();
-        while (true) {
-            if (take('*')) left = new Binary(left, unary(), '*');
-            else if (take('/')) left = new Binary(left, unary(), '/');
-            else return left;
+        while (peek() == '*' || peek() == '/') {
+            char op = text.charAt(pos++);
+            left = new Node(op, left, unary());
         }
+        return left;
     }
 
     private TripleExpression unary() {
-        skipSpaces();
-        if (take('-')) {
-            // Отрицательная константа, в том числе -2147483648.
-            if (pos < text.length() && digit(text.charAt(pos))) return number(true);
-            TripleExpression value = unary();
-            return (x, y, z) -> Math.negateExact(value.evaluate(x, y, z));
+        char c = peek();
+        if (c == '-') {
+            pos++;
+            if (digit(peek())) return number(true);
+            return new Node('~', unary(), null);
         }
-        if (take('(')) {
-            TripleExpression value = sum();
-            if (!take(')')) throw new IllegalArgumentException("Ожидалась скобка )");
-            return value;
+        if (c == '(') {
+            pos++;
+            TripleExpression result = sum();
+            if (peek() != ')') throw new IllegalArgumentException("Ожидалась скобка )");
+            pos++;
+            return result;
         }
-        if (take('x')) return (x, y, z) -> x;
-        if (take('y')) return (x, y, z) -> y;
-        if (take('z')) return (x, y, z) -> z;
-        if (pos < text.length() && digit(text.charAt(pos))) return number(false);
+        if (c == 'x' || c == 'y' || c == 'z') {
+            pos++;
+            return new Node(c, null, null);
+        }
+        if (digit(c)) return number(false);
         throw new IllegalArgumentException("Ожидалось число или переменная: " + pos);
     }
 
     private TripleExpression number(boolean negative) {
         int start = pos;
         while (pos < text.length() && digit(text.charAt(pos))) pos++;
-        int value = Integer.parseInt((negative ? "-" : "") + text.substring(start, pos));
-        return (x, y, z) -> value;
+        String value = text.substring(start, pos);
+        if (negative) value = "-" + value;
+        return new Node(Integer.parseInt(value));
     }
 
     private boolean digit(char c) {
         return c >= '0' && c <= '9';
     }
 
-    private boolean take(char c) {
-        skipSpaces();
-        if (pos < text.length() && text.charAt(pos) == c) {
-            pos++;
-            return true;
-        }
-        return false;
-    }
-
-    private void skipSpaces() {
+    private char peek() {
         while (pos < text.length() && Character.isWhitespace(text.charAt(pos))) pos++;
+        if (pos == text.length()) return '\0';
+        if (text.charAt(pos) == '\0') throw new IllegalArgumentException("Недопустимый символ");
+        return text.charAt(pos);
     }
 
-    private static class Binary implements TripleExpression {
+    // Узел дерева: число, переменная или операция.
+    private static class Node implements TripleExpression {
+        private char op;
+        private int value;
         private TripleExpression left;
         private TripleExpression right;
-        private char op;
 
-        Binary(TripleExpression left, TripleExpression right, char op) {
+        Node(int value) {
+            this.value = value;
+            op = 'n';
+        }
+
+        Node(char op, TripleExpression left, TripleExpression right) {
+            this.op = op;
             this.left = left;
             this.right = right;
-            this.op = op;
         }
 
         public int evaluate(int x, int y, int z) {
+            if (op == 'n') return value;
+            if (op == 'x') return x;
+            if (op == 'y') return y;
+            if (op == 'z') return z;
+            if (op == '~') return Math.negateExact(left.evaluate(x, y, z));
+
             int a = left.evaluate(x, y, z);
             int b = right.evaluate(x, y, z);
-            switch (op) {
-                case '+': return Math.addExact(a, b);
-                case '-': return Math.subtractExact(a, b);
-                case '*': return Math.multiplyExact(a, b);
-                default:
-                    if (b == 0) throw new ArithmeticException("division by zero");
-                    if (a == Integer.MIN_VALUE && b == -1) throw new ArithmeticException("overflow");
-                    return a / b;
-            }
+            if (op == '+') return Math.addExact(a, b);
+            if (op == '-') return Math.subtractExact(a, b);
+            if (op == '*') return Math.multiplyExact(a, b);
+            if (b == 0) throw new ArithmeticException("division by zero");
+            if (a == Integer.MIN_VALUE && b == -1)
+                throw new ArithmeticException("overflow");
+            return a / b;
         }
     }
 }

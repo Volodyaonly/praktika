@@ -88,18 +88,12 @@ class Editor {
         document = factory.CreateNew();
         JMenuBar bar = new JMenuBar();
         JMenu file = new JMenu("File");
-        JMenuItem create = new JMenuItem("New");
-        JMenuItem open = new JMenuItem("Open");
-        JMenuItem save = new JMenuItem("Save");
-        JMenuItem exit = new JMenuItem("Exit");
-        create.addActionListener(e -> create());
-        open.addActionListener(e -> open());
-        save.addActionListener(e -> save());
-        exit.addActionListener(e -> frame.dispose());
-        file.add(create);
-        file.add(open);
-        file.add(save);
-        file.add(exit);
+        String[] commands = {"New", "Open", "Save", "Exit"};
+        for (String command : commands) {
+            JMenuItem item = new JMenuItem(command);
+            item.addActionListener(event -> execute(command));
+            file.add(item);
+        }
         bar.add(file);
         frame.setJMenuBar(bar);
         frame.add(new JScrollPane(area), BorderLayout.CENTER);
@@ -112,6 +106,24 @@ class Editor {
         frame.setVisible(true);
     }
 
+    private void execute(String command) {
+        switch (command) {
+            case "New": create(); break;
+            case "Open": open(); break;
+            case "Save": save(); break;
+            case "Exit": frame.dispose(); break;
+        }
+    }
+
+    private Path chooseFile(boolean save) {
+        JFileChooser chooser = new JFileChooser();
+        int result;
+        if (save) result = chooser.showSaveDialog(frame);
+        else result = chooser.showOpenDialog(frame);
+        if (result != JFileChooser.APPROVE_OPTION) return null;
+        return chooser.getSelectedFile().toPath();
+    }
+
     void create() {
         document = factory.CreateNew();
         path = null;
@@ -119,10 +131,9 @@ class Editor {
     }
 
     void open() {
-        JFileChooser chooser = new JFileChooser();
-        if (chooser.showOpenDialog(frame) != JFileChooser.APPROVE_OPTION) return;
+        Path selected = chooseFile(false);
+        if (selected == null) return;
         try {
-            Path selected = chooser.getSelectedFile().toPath();
             document = factory.CreateOpen(selected);
             path = selected;
             area.setText(document.getText());
@@ -133,11 +144,8 @@ class Editor {
 
     void save() {
         Path selected = path;
-        if (selected == null) {
-            JFileChooser chooser = new JFileChooser();
-            if (chooser.showSaveDialog(frame) != JFileChooser.APPROVE_OPTION) return;
-            selected = chooser.getSelectedFile().toPath();
-        }
+        if (selected == null) selected = chooseFile(true);
+        if (selected == null) return;
         try {
             document.setText(area.getText());
             document.save(selected);

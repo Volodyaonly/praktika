@@ -11,29 +11,36 @@ public class Main {
         check(c.calculate("10 2 -") == 8);
         check(c.calculate("10 2 /") == 5);
         check(c.calculate("-2 1.5 *") == -3);
-        error(() -> c.calculate("1 2 + *"));
-        error(() -> c.calculate("1 0 /"));
-        error(() -> c.calculate("1 2"));
-        error(() -> c.calculate("abc"));
-        error(() -> c.calculate(""));
+
+        String[] wrong = {"1 2 + *", "1 0 /", "1 2", "abc", "", "1e308 1e308 *"};
+        for (String expression : wrong) {
+            try {
+                c.calculate(expression);
+                throw new AssertionError("Ожидалась ошибка: " + expression);
+            } catch (RuntimeException e) {
+                System.out.println("Ошибка обработана: " + e.getMessage());
+            }
+        }
+
         NumberStack s = new NumberStack(1);
-        error(() -> s.pop());
+        try {
+            s.pop();
+            throw new AssertionError("Стек пуст");
+        } catch (IllegalStateException e) {
+            System.out.println(e.getMessage());
+        }
         s.push(5);
-        error(() -> s.push(6));
+        try {
+            s.push(6);
+            throw new AssertionError("Стек полон");
+        } catch (IllegalStateException e) {
+            System.out.println(e.getMessage());
+        }
         check(s.pop() == 5 && s.size() == 0);
         System.out.println("Все тесты RPN пройдены");
     }
 
     static void check(boolean ok) {
         if (!ok) throw new AssertionError("Тест не пройден");
-    }
-
-    static void error(Runnable action) {
-        try {
-            action.run();
-        } catch (RuntimeException e) {
-            return;
-        }
-        throw new AssertionError("Ожидалось исключение");
     }
 }
