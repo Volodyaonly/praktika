@@ -76,3 +76,13 @@ src/ru/mirea/lab6/practice28/task01/Main.java
 src/ru/mirea/lab6/practice28/task02/Main.java
 src/ru/mirea/lab6/practice28/task03/DoubleHashTable.java
 src/ru/mirea/lab6/practice28/task03/Main.java
+src/ru/mirea/lab7/practice29/task01/Main.java
+src/ru/mirea/lab7/practice29/task02/Main.java
+src/ru/mirea/lab7/practice30/task01/Main.java
+src/ru/mirea/lab7/practice30/task02/Main.java
+src/ru/mirea/lab7/practice30/task03/Main.java
+src/ru/mirea/lab7/practice31/task01/Main.java
+src/ru/mirea/lab7/practice32/task01/Main.java
+src/ru/mirea/lab7/practice32/task02/Main.java
+src/ru/mirea/lab7/practice32/task03/Main.java
+src/ru/mirea/lab7/practice31/task01/Tree23.java

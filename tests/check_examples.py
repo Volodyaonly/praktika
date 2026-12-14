@@ -155,9 +155,44 @@ def main():
         assert run("ru.mirea.lab6.practice28.task02.Main") == ""
         assert "Тесты вещественных ключей пройдены" in run("ru.mirea.lab6.practice28.task03.Main")
 
+        assert run("ru.mirea.lab7.practice29.task01.Main", "5\n0 1 0 0 0\n1 0 1 1 0\n0 1 0 0 0\n0 1 0 0 0\n0 0 0 0 0\n").strip() == "3"
+        assert run("ru.mirea.lab7.practice29.task01.Main", "0\n").strip() == "0"
+        assert run("ru.mirea.lab7.practice29.task02.Main", "3\n0 2 9\n0 0 3\n0 0 0\n").strip() == "0 2 5\n0 0 3\n0 0 0"
+        assert run("ru.mirea.lab7.practice29.task02.Main", "2\n0 2\n3 0\n").strip() == "5 2\n3 5"
+        tree = run("ru.mirea.lab7.practice30.task01.Main")
+        assert all(x in tree for x in ["Высота: 4", "Ширина: 4", "Количество узлов: 8", "Поиск 6: true", "После отражения равны: false"])
+        for message in ["aaabbc", "аааа", "hello world", "a"]:
+            assert "Декодировано: " + message in run("ru.mirea.lab7.practice30.task02.Main", message + "\n")
+        bst = run("ru.mirea.lab7.practice30.task03.Main")
+        assert all(x in bst for x in ["1 2 3 4 5 6 8 10 12 14", "1 2 3 5 6 8 10 12 14", "BST: true", "Дерево пусто: true", "Высота 1: 33", "Высота 2: 11"])
+        assert "Тесты 2-3 дерева пройдены" in run("ru.mirea.lab7.practice31.task01.Main", args=("--test",))
+        proc_file = output / "PROCS.TXT"
+        shutil.copyfile(ROOT / "PROCS.TXT", proc_file)
+        for variant in range(1, 7):
+            args = (str(variant),)
+            recursive = run("ru.mirea.lab7.practice31.task01.Main", "L\nE\n", args=args + ("R", str(proc_file)))
+            iterative = run("ru.mirea.lab7.practice31.task01.Main", "L\nE\n", args=args + ("C", str(proc_file)))
+            assert recursive == iterative
+        assert "1, 2, 5, 6," in run("ru.mirea.lab7.practice31.task01.Main", "L\nE\n", args=("1", "R", str(proc_file)))
+        cmd = "A 5\nD 99\nD 2\nA 3\nTest CPU\n3.0\n1024\n0.5\n100\n200\nS\nE\n"
+        result = run("ru.mirea.lab7.practice31.task01.Main", cmd, args=("2", "C", str(proc_file)))
+        assert "Запись уже существует" in result and "Запись не найдена" in result and "Сохранено" in result
+        records = proc_file.read_text(encoding="utf-8").splitlines()
+        assert [int(s.split(",")[0]) for s in records] == [1, 3, 5, 6]
+        assert records[1] == "3, Test CPU, 3.0, 1024, 0.5, 100, 200"
+        assert "1, 3, 5, 6," in run("ru.mirea.lab7.practice31.task01.Main", "L\nE\n", args=("1", "C", str(proc_file)))
+        permutations = [tuple(map(int, line.split())) for line in run("ru.mirea.lab7.practice32.task01.Main", "4\n").splitlines()]
+        assert len(permutations) == len(set(permutations)) == 24
+        assert all(sorted(p) == [1, 2, 3, 4] for p in permutations)
+        for a, b in zip(permutations, permutations[1:]):
+            diff = [i for i in range(4) if a[i] != b[i]]
+            assert len(diff) == 2 and diff[1] == diff[0] + 1
+        assert [line.strip() for line in run("ru.mirea.lab7.practice32.task02.Main", "3\n").splitlines()] == ["1 2 3", "1 3 2", "2 1 3", "2 3 1", "3 1 2", "3 2 1"]
+        assert [line.strip() for line in run("ru.mirea.lab7.practice32.task03.Main", "3 2 1 1\n").splitlines()] == ["1 1 2", "1 2 1", "2 1 1"]
+
         model_checks = run("RegressionChecks").strip()
         print(f"Компиляция {len(sources)} Java-файлов: без ошибок и предупреждений.")
-        print("Проверены консольные сценарии, списки, исключения, дженерики, стек, очереди, выражения, фабрики, хеш-таблицы и множества. GUI скомпилирован; графические окна вручную не проверяются.")
+        print("Проверены консольные сценарии, списки, исключения, дженерики, стек, очереди, выражения, фабрики, хеш-таблицы, множества, графы, деревья и перестановки. GUI скомпилирован; графические окна вручную не проверяются.")
         print(model_checks)
 
 if __name__ == "__main__":
