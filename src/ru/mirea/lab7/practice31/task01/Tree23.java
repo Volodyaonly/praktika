@@ -60,7 +60,7 @@ public class Tree23 {
         }
     }
 
-    private Node root;
+    Node root;
 
     public String find(int key) {
         Node p = root;
@@ -236,28 +236,4 @@ public class Tree23 {
         }
     }
 
-    // Проверяем баланс, порядок ключей и количество детей.
-    private int check(Node p) {
-        if (p.leaf()) return 1;
-        if (p.count < 2 || p.count > 3) throw new AssertionError("Число детей");
-        int h = check(p.child[0]);
-        if (p.min != p.child[0].min || p.second != p.child[1].min)
-            throw new AssertionError("Ключи узла");
-        if (p.count == 3 && p.third != p.child[2].min)
-            throw new AssertionError("Третий ключ");
-        for (int i = 1; i < p.count; i++) {
-            if (check(p.child[i]) != h || max(p.child[i - 1]) >= p.child[i].min)
-                throw new AssertionError("Баланс или порядок ключей");
-        }
-        return h + 1;
-    }
-
-    private int max(Node p) {
-        while (!p.leaf()) p = p.child[p.count - 1];
-        return p.min;
-    }
-
-    public void check() {
-        if (root != null) check(root);
-    }
 }

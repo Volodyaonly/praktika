@@ -31,7 +31,7 @@ def main():
         output = Path(folder)
         result = subprocess.run(
             [*compiler, "--release", "17", "-encoding", "UTF-8", "-Xlint:all", "-d", str(output),
-             *map(str, sources), str(ROOT / "tests/RegressionChecks.java")],
+             *map(str, sources), str(ROOT / "tests/RegressionChecks.java"), str(ROOT / "tests/Tree23Checks.java")],
             capture_output=True, text=True, encoding="utf-8", timeout=60,
         )
         assert result.returncode == 0, result.stdout + result.stderr
@@ -165,7 +165,7 @@ def main():
             assert "Декодировано: " + message in run("ru.mirea.lab7.practice30.task02.Main", message + "\n")
         bst = run("ru.mirea.lab7.practice30.task03.Main")
         assert all(x in bst for x in ["1 2 3 4 5 6 8 10 12 14", "1 2 3 5 6 8 10 12 14", "BST: true", "Дерево пусто: true", "Высота 1: 33", "Высота 2: 11"])
-        assert "Тесты 2-3 дерева пройдены" in run("ru.mirea.lab7.practice31.task01.Main", args=("--test",))
+        assert "Тесты 2-3 дерева пройдены" in run("ru.mirea.lab7.practice31.task01.Tree23Checks")
         proc_file = output / "PROCS.TXT"
         shutil.copyfile(ROOT / "PROCS.TXT", proc_file)
         for variant in range(1, 7):

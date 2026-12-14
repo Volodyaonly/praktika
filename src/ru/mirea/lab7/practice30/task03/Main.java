@@ -100,6 +100,18 @@ public class Main {
         for (int i = 2; i <= 64; i += 2) t.insert(i);
     }
 
+    static void heights() {
+        Tree t = new Tree();
+        insert64(t);
+        System.out.println("Высота 1: " + t.height(t.root));
+        t.clear();
+        t.insert(32);
+        t.insert(16);
+        t.insert(48);
+        insert64(t);
+        System.out.println("Высота 2: " + t.height(t.root));
+    }
+
     public static void main(String[] args) {
         Tree t = new Tree();
         int[] a = {8, 4, 12, 2, 6, 10, 14, 1, 3, 5};
@@ -116,14 +128,6 @@ public class Main {
         t.clear();
         System.out.println("Дерево пусто: " + (t.root == null));
 
-        insert64(t);
-        System.out.println("Высота 1: " + t.height(t.root));
-        t.clear();
-        t.insert(32);
-        t.insert(16);
-        t.insert(48);
-        insert64(t);
-        System.out.println("Высота 2: " + t.height(t.root));
-        t.clear();
+        heights();
     }
 }
